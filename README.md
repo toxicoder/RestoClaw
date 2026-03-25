@@ -117,38 +117,38 @@ Short SMS versions for critical alerts only. Configurable via `.env`.
 **Reply in any channel** to continue the conversation:
 
 ```
-+---------------------------------------------------+
-|  Google Chat Conversation                       |
-+---------------------------------------------------+
-|  You:         What was the vendor email about?  |
-|                                                 |
-|  RestoClaw:   The vendor email from Sysco about |
-|               pricing changes included:         |
-|                 * Quote: "We'll need to        |
-|                   increase prices by 8%         |
-|                   effective next month"         |
-|                 * Context: Raw material costs   |
-|                   rising industry-wide          |
-|                 * Suggested: Discuss with       |
-|                   accounting before approving   |
-|                                                 |
-|                 [View Full Email] [Ask About     |
-|                                 Pricing]        |
-+---------------------------------------------------+
++--------------------------------------------------------+
+|  Google Chat Conversation                              |
++--------------------------------------------------------+
+|  You:         What was the vendor email about?         |
+|                                                        |
+|  RestoClaw:   The vendor email from Sysco about        |
+|               pricing changes included:                |
+|                 * Quote: "We'll need to                |
+|                   increase prices by 8%                |
+|                   effective next month"                |
+|                 * Context: Raw material costs          |
+|                   rising industry-wide                 |
+|                 * Suggested: Discuss with              |
+|                   accounting before approving          |
+|                                                        |
+|                 [View Full Email] [Ask About Pricing]  |
+|                                                        |
++--------------------------------------------------------+
 ```
 
 **Ask for drafts:**
 
 ```
 +---------------------------------------------------+
-|  SMS Conversation                                |
+|  SMS Conversation                                 |
 +---------------------------------------------------+
-|  You:         Draft a reply accepting the new   |
-|               price                             |
-|                                                 |
-|  RestoClaw:   [Draft created - awaiting         |
-|               approval]                         |
-|               Approve? (yes/no)                 |
+|  You:         Draft a reply accepting the new     |
+|               price                               |
+|                                                   |
+|  RestoClaw:   [Draft created - awaiting           |
+|               approval]                           |
+|               Approve? (yes/no)                   |
 +---------------------------------------------------+
 ```
 
@@ -172,60 +172,21 @@ RestoClaw runs inside an NVIDIA NemoClaw OpenShell sandbox with:
 
 ```
 +---------------------------------------------------+
-|  Human Approval Gate                             |
+|  Human Approval Gate                              |
 +---------------------------------------------------+
-|                                                 |
-|  1. RestoClaw wants to send an email            |
-|                                                 |
-|  2. Owner receives approval prompt in:          |
-|     * Email                                     |
-|     * Google Chat                               |
-|     * SMS (Twilio)                              |
-|                                                 |
-|  3. Owner replies: "approve" or "yes"           |
-|                                                 |
-|  4. Email is sent successfully!                 |
-|                                                 |
+|                                                   |
+|  1. RestoClaw wants to send an email              |
+|                                                   |
+|  2. Owner receives approval prompt in:            |
+|     * Email                                       |
+|     * Google Chat                                 |
+|     * SMS (Twilio)                                |
+|                                                   |
+|  3. Owner replies: "approve" or "yes"             |
+|                                                   |
+|  4. Email is sent successfully!                   |
+|                                                   |
 +---------------------------------------------------+
-```
-
-### 5. Configuration & Onboarding
-
-After running `./scripts/onboard.sh`, your `.env` contains:
-
-```bash
-# Restaurant info
-RESTAURANT_NAME="My Restaurant"
-RESTAURANT_EMAIL="owner@myrestaurant.com"
-
-# Google OAuth (Gmail API)
-GOOGLE_CLIENT_ID=...
-GOOGLE_CLIENT_SECRET=...
-GOOGLE_REFRESH_TOKEN=...
-
-# Twilio (optional)
-TWILIO_ACCOUNT_SID=...
-TWILIO_AUTH_TOKEN=...
-TWILIO_PHONE_NUMBER=+1234567890
-
-# Schedule (cron format)
-DIGEST_MORNING="0 7 * * *"
-DIGEST_LUNCH="0 12 * * *"
-DIGEST_AFTERNOON="0 16 * * *"
-DIGEST_EVENING="0 21 * * *"
-```
-
-### 6. Conversation Memory
-
-RestoClaw stores conversation context in SQLite:
-
-```sql
-CREATE TABLE threads (
-  thread_id TEXT PRIMARY KEY,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  context JSONB
-);
 ```
 
 **Features:**
@@ -323,19 +284,19 @@ See the [Technical Design Document](docs/technical_design_doc.md) for:
 
 ### Environment Variables
 
-| Variable               | Required | Description                                          |
-| :--------------------- | :------- | :--------------------------------------------------- |
-| `RESTAURANT_NAME`      | Yes      | Your restaurant's name (appears in digest headers)   |
-| `RESTAURANT_EMAIL`     | Yes      | Your primary email address for digests               |
-| `GOOGLE_CLIENT_ID`     | Yes      | OAuth client ID from Google Cloud Console            |
-| `GOOGLE_CLIENT_SECRET` | Yes      | OAuth client secret                                  |
-| `GOOGLE_REFRESH_TOKEN` | Yes      | OAuth refresh token (generated during onboarding)    |
-| `TWILIO_ACCOUNT_SID`   | Optional | Twilio Account SID for SMS                           |
-| `TWILIO_AUTH_TOKEN`    | Optional | Twilio auth token                                    |
-| `TWILIO_PHONE_NUMBER`  | Optional | Twilio phone number (e.g., `+1234567890`)            |
-| `GOOGLE_CHAT_WEBHOOK`  | Optional | Google Chat webhook URL for chat integration         |
-| `LLM_MODEL`            | No       | LLM model name (default: `mistral-7b-instruct-v0.2`) |
-| `LOOKBACK_HOURS`       | No       | Hours of email to scan (default: `12`)               |
+| Variable               | Required | Description                                                   |
+| :--------------------- | :------- | :------------------------------------------------------------ |
+| `RESTAURANT_NAME`      | Yes      | Your restaurant's name (appears in digest headers)            |
+| `RESTAURANT_EMAIL`     | Yes      | Your primary email address for digests                        |
+| `GOOGLE_CLIENT_ID`     | Yes      | OAuth client ID from Google Cloud Console                     |
+| `GOOGLE_CLIENT_SECRET` | Yes      | OAuth client secret                                           |
+| `GOOGLE_REFRESH_TOKEN` | Yes      | OAuth refresh token (generated during onboarding)             |
+| `TWILIO_ACCOUNT_SID`   | Optional | Twilio Account SID for SMS                                    |
+| `TWILIO_AUTH_TOKEN`    | Optional | Twilio auth token                                             |
+| `TWILIO_PHONE_NUMBER`  | Optional | Twilio phone number (e.g., `+1234567890`)                     |
+| `GOOGLE_CHAT_WEBHOOK`  | Optional | Google Chat webhook URL for chat integration                  |
+| `LLM_MODEL`            | No       | LLM model name (default: `nvidia/nemotron-3-super-120b-a12b`) |
+| `LOOKBACK_HOURS`       | No       | Hours of email to scan (default: `12`)                        |
 
 ### Skill Configuration
 
@@ -358,16 +319,16 @@ Format each email with:
 
 ## 📊 Roadmap
 
-### Current Status: v0.1 MVP (Complete)
+### Current Status: v0.1 MVP (In-Progress)
 
 | Feature                                   | Status |
 | :---------------------------------------- | :----- |
-| 4× daily email digests                    | ✅     |
-| Multi-channel delivery (email, SMS, chat) | ✅     |
-| Cross-channel conversational follow-up    | ✅     |
-| Thread-ID context preservation            | ✅     |
-| NemoClaw sandbox with approval gate       | ✅     |
-| Structured logging & health endpoint      | ✅     |
+| 4× daily email digests                    | 🟠     |
+| Multi-channel delivery (email, SMS, chat) | ❌     |
+| Cross-channel conversational follow-up    | ❌     |
+| Thread-ID context preservation            | ❌     |
+| NemoClaw sandbox with approval gate       | ❌     |
+| Structured logging & health endpoint      | ❌     |
 
 ### Next Releases
 
