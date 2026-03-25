@@ -19,6 +19,20 @@
 
 ## Core Principles
 
+**STRICT OUTPUT ENCODING RULE (MANDATORY):**
+
+- Restrict **ALL** output — including code, comments, filenames, explanations, and any text — to **printable ASCII characters only** (Unicode code points 32–126) plus the following whitespace: space, tab (`\t`), newline (`\n`), and (if needed for Windows compatibility) carriage return (`\r`).
+- Use **only** straight quotes `" "` and `' '`, regular hyphens `-`, and plain ASCII punctuation.
+- **Never** output curly/smart quotes (“ ” ‘ ’), em-dashes (—), en-dashes (–), ellipsis (…), emojis, zero-width spaces, non-breaking spaces, or **any** Unicode characters outside basic ASCII.
+- The entire response must be valid 7-bit ASCII / UTF-8 that contains **only** ASCII characters.
+
+### MOST CRITICAL RULES
+
+1. Always document using mermaid graphs instead of ASCII art where applicable.
+1. Always use the context7 tool before writing mermaid graphs.
+
+###
+
 | Principle             | Description                                                                    | Anti-Pattern to Avoid                                                      |
 | :-------------------- | :----------------------------------------------------------------------------- | :------------------------------------------------------------------------- |
 | **filesystem-first**  | Exhaust local file system before reaching for external tools                   | Jumping to web searches or MCP tools without understanding local structure |
