@@ -117,19 +117,39 @@ Short SMS versions for critical alerts only. Configurable via `.env`.
 **Reply in any channel** to continue the conversation:
 
 ```
-You (Google Chat): What was the vendor email about?
-RestoClaw: The vendor email from Sysco about pricing changes included:
-  • Quote: "We'll need to increase prices by 8% effective next month"
-  • Context: Raw material costs rising industry-wide
-  • Suggested: Discuss with accounting before approving
++---------------------------------------------------+
+|  Google Chat Conversation                       |
++---------------------------------------------------+
+|  You:         What was the vendor email about?  |
+|                                                 |
+|  RestoClaw:   The vendor email from Sysco about |
+|               pricing changes included:         |
+|                 * Quote: "We'll need to        |
+|                   increase prices by 8%         |
+|                   effective next month"         |
+|                 * Context: Raw material costs   |
+|                   rising industry-wide          |
+|                 * Suggested: Discuss with       |
+|                   accounting before approving   |
+|                                                 |
+|                 [View Full Email] [Ask About     |
+|                                 Pricing]        |
++---------------------------------------------------+
 ```
 
 **Ask for drafts:**
 
 ```
-You (SMS): Draft a reply accepting the new price
-RestoClaw: [Draft created - awaiting approval]
-          Approve? (yes/no)
++---------------------------------------------------+
+|  SMS Conversation                                |
++---------------------------------------------------+
+|  You:         Draft a reply accepting the new   |
+|               price                             |
+|                                                 |
+|  RestoClaw:   [Draft created - awaiting         |
+|               approval]                         |
+|               Approve? (yes/no)                 |
++---------------------------------------------------+
 ```
 
 **Thread‑ID System:**
@@ -151,10 +171,22 @@ RestoClaw runs inside an NVIDIA NemoClaw OpenShell sandbox with:
 **Approval flow:**
 
 ```
-RestoClaw wants to send an email →
- Owner receives approval prompt (channel of choice) →
-  Owner replies "approve" or "yes" →
-    Email is sent
++---------------------------------------------------+
+|  Human Approval Gate                             |
++---------------------------------------------------+
+|                                                 |
+|  1. RestoClaw wants to send an email            |
+|                                                 |
+|  2. Owner receives approval prompt in:          |
+|     * Email                                     |
+|     * Google Chat                               |
+|     * SMS (Twilio)                              |
+|                                                 |
+|  3. Owner replies: "approve" or "yes"           |
+|                                                 |
+|  4. Email is sent successfully!                 |
+|                                                 |
++---------------------------------------------------+
 ```
 
 ### 5. Configuration & Onboarding
